@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; script-src 'none'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>Security policy · TableCrate: Excel & CSV Export for Confluence</title>
-  <meta name="description" content="Security policy of TableCrate: Excel & CSV Export for Confluence: how the app is built and how to report a vulnerability to TooSolv Studio.">
+  <title>Security policy · TableCrate: Table Export to Excel & CSV for Confluence</title>
+  <meta name="description" content="Security policy of TableCrate: Table Export to Excel & CSV for Confluence: how the app is built and how to report a vulnerability to TooSolv Studio.">
   <link rel="icon" href="../toosolv-studio.png?v=20260926">
-  <link rel="stylesheet" href="../style.css?v=20261015a">
+  <link rel="stylesheet" href="../style.css?v=20261213b">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <div class="wrap">
   <header class="site">
-    <img src="../toosolv-studio.webp?v=20260926" alt="">
+    <img src="../assets/toosolv-header.webp?v=20261213" alt="">
     <a href="../">TooSolv Studio</a>
     <nav aria-label="Main">
       <a href="../docs/">Documentation</a>
@@ -31,33 +31,34 @@
     <h2>How the app is built</h2>
     <ul>
       <li>The app is built on Atlassian Forge. TooSolv Studio operates no external app servers.</li>
-      <li>It requests <code>read:page:confluence</code> to read the open page, <code>storage:app</code> to keep export-history metadata in Forge hosted storage, and <code>report:personal-data</code> to handle Atlassian privacy deletion and refresh instructions.</li>
+      <li>It requests <code>read:page:confluence</code> to read the open page, <code>storage:app</code> to keep export-history metadata in Forge hosted storage, and <code>report:personal-data</code> to handle Atlassian privacy deletion and refresh instructions. Versions with administrator data management also request <code>read:confluence-user</code> for server-side administrator role checks before access to or deletion of account history. See the permission list for your installed version.</li>
       <li>Files are created in the browser. Table-cell content stays within Atlassian and your device.</li>
       <li>Forge history records contain metadata only, never table-cell content or exported files, and remain separated by app installation and signed-in account. Active history is limited to 200 entries and 5 MB per account; signed-in Confluence users can view and clear their own history through Apps &gt; TableCrate - My data, including after app license expiry while the app remains installed. For requests when Confluence access is unavailable, see <a href="../privacy/#privacy-requests">access and deletion requests</a>. Technical cleanup markers are separate from this limit, as explained in the privacy policy.</li>
-      <li>The app follows Atlassian's security requirements for Marketplace apps.</li>
+      <li>We aim to meet Atlassian's applicable security requirements for Marketplace apps. This is not a certification or a guarantee that the app is free of vulnerabilities.</li>
     </ul>
 
     <h2>Does an export app make it easier to take data out?</h2>
     <p>It is a fair question, so here is the precise answer. In its current workflow, the app requests the page the user has open and does not enumerate or search the site. The <code>read:page:confluence</code> permission technically allows it to read pages that the signed-in user may access. It does not send page content to a vendor server. The additional <code>storage:app</code> permission stores export-history metadata inside Atlassian Forge. If your policy is that content must not leave Confluence, use page and space permissions and Atlassian's data security policies, which can block this app in named spaces.</p>
 
     <h2>Scope</h2>
-    <p>This policy covers the TableCrate: Excel & CSV Export for Confluence app, this website (toosolv.github.io) and the address contact@toosolv.com. It does not cover Atlassian's own platform, Confluence Cloud or the Atlassian Marketplace; please report those through <a href="https://bugcrowd.com/atlassian">Atlassian's own vulnerability programme</a>.</p>
+    <p>This policy covers the TableCrate: Table Export to Excel & CSV for Confluence app, this website (toosolv.github.io) and the address contact@toosolv.com. It does not cover Atlassian's own platform, Confluence Cloud or the Atlassian Marketplace; please report those through <a href="https://bugcrowd.com/atlassian">Atlassian's own vulnerability programme</a>.</p>
 
     <h2>Safe harbour</h2>
     <p>If you report a vulnerability in good faith, keep to the scope above, do not access, change or delete data that is not yours, and give us reasonable time before making details public, we will not take legal action against you and will treat your report as authorised research.</p>
 
     <h2>Report a vulnerability</h2>
-    <p>Please email <a href="mailto:contact@toosolv.com?subject=Security%20report%3A%20TableCrate">contact@toosolv.com</a> with the subject "Security report". Include the steps to reproduce and the impact you see. Please do not share details publicly until a fix is released.</p>
+    <p>Please email <a href="mailto:contact@toosolv.com?subject=Security%20report">contact@toosolv.com</a> with the subject "Security report". Include the steps to reproduce and the impact you see. Please coordinate disclosure with us and do not include passwords, tokens, third-party data or sensitive files in ordinary email. If a fix is delayed, contact us to agree on a reasonable disclosure timeline.</p>
 
     <h2>What happens next</h2>
     <ul>
-      <li>We send a first response within 5 business days.</li>
-      <li>We fix confirmed vulnerabilities within the timeframes of Atlassian's <a href="https://developer.atlassian.com/platform/marketplace/security-bugfix-policy/">Security Bug Fix Policy for Marketplace apps</a>.</li>
-      <li>We tell you when the fix is released.</li>
+      <li>Our target for a first personal response is 5 business days.</li>
+      <li>We handle confirmed vulnerabilities according to the required remediation timeframes in Atlassian's <a href="https://developer.atlassian.com/platform/marketplace/security-bugfix-policy/">Security Bug Fix Policy for Marketplace apps</a>.</li>
+      <li>For incidents affecting a Marketplace app, Atlassian’s <a href="https://developer.atlassian.com/platform/marketplace/marketplace-security-enforcement-policy/">incident notification requirements</a> apply separately, including notification within 24 hours of awareness.</li>
+      <li>We communicate relevant remediation progress and release information.</li>
     </ul>
   </main>
 
-  <footer class="site-footer"><div class="footer-inner"><span class="copyright">© 2026 TooSolv Studio</span><nav class="footer-links" aria-label="Footer"><a href="/docs/">Documentation</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/security/">Security</a><a href="/impressum/">Legal notice</a><a href="/connect/">Connect users</a><a href="mailto:contact@toosolv.com">Contact</a></nav></div><p class="footer-trademark">Microsoft and Excel are trademarks of the Microsoft group of companies. Atlassian and Confluence are trademarks of Atlassian.</p></footer>
+  <footer class="site-footer"><div class="footer-inner"><span class="copyright">© 2026 TooSolv Studio</span><nav class="footer-links" aria-label="Footer"><a href="/docs/">Documentation</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/security/">Security</a><a href="/impressum/">Legal notice (Impressum)</a><a href="/connect/">Connect users</a><a href="mailto:contact@toosolv.com">Contact</a></nav></div><p class="footer-trademark">Microsoft and Excel are trademarks of the Microsoft group of companies. Atlassian, Jira and Confluence are trademarks of Atlassian. TooSolv Studio is an independent third-party vendor and is not affiliated with or endorsed by Atlassian.</p></footer>
 </div>
 </body>
 </html>
