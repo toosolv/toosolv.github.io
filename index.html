@@ -3,20 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; script-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; script-src 'none'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>TooSolv Studio · Business software</title>
   <meta name="description" content="TooSolv Studio is an independent software studio. Explore our projects and products.">
   <link rel="icon" href="toosolv-studio.png?v=20260926">
-  <link rel="stylesheet" href="style.css?v=20261015a">
-  <script src="/directory.js?v=20260923e" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261213b">
 </head>
-<body class="directory-page">
+<body class="directory-page home-page">
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="topbar">
   <div class="wide">
-    <a class="brand" href="./" aria-label="TooSolv Studio home"><img src="toosolv-studio.webp?v=20260926" alt=""><span>TooSolv Studio</span></a>
-    <nav aria-label="Main"><a href="#projects">Projects</a></nav>
+    <a class="brand" href="./" aria-label="TooSolv Studio home"><img src="assets/toosolv-header.webp?v=20261213" alt=""><span>TooSolv Studio</span></a>
   </div>
 </header>
 
@@ -39,20 +37,24 @@
 
   <section id="projects" class="projects-block">
     <div class="wide">
-      <div class="section-title"><div><p class="label">Projects</p><h2>What we are working on</h2></div><p>Products are grouped by the platform or field they belong to.</p></div>
-      <a class="project-row" href="projects/atlassian/">
-        <span class="project-letter" aria-hidden="true">A</span>
-        <span class="project-copy"><strong>Atlassian</strong><span>Apps and tools for teams using Confluence and other Atlassian products.</span></span>
-        <span class="row-action">View apps</span>
-      </a>
+      <div class="section-title"><div><p class="label">Projects</p><h2>What we are working on</h2></div><p>Explore our apps by platform.</p></div>
+      <div class="home-categories">
+        <a class="project-row category-row" href="projects/atlassian/">
+          <span class="category-mark"><img src="assets/atlassian-logo.svg" alt="" width="58" height="58"></span>
+          <span class="project-copy"><strong>Atlassian Apps</strong><span>Apps and tools for teams using Jira and Confluence.</span></span>
+          <span class="row-action">View apps</span>
+        </a>
+        <a class="project-row category-row" href="projects/mobile/">
+          <span class="category-mark"><img src="assets/mobile-apps.svg" alt="" width="58" height="58"></span>
+          <span class="project-copy"><strong>Mobile Apps</strong><span>Mobile software from TooSolv Studio. More apps coming soon.</span></span>
+          <span class="row-action">View apps</span>
+        </a>
+      </div>
     </div>
   </section>
 </main>
 
-<footer class="site-footer"><div class="footer-inner"><span class="copyright">© 2026 TooSolv Studio</span><nav class="footer-links" aria-label="Footer"><a href="/docs/">Documentation</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/security/">Security</a><a href="/impressum/">Legal notice</a><a href="/connect/">Connect users</a><a href="mailto:contact@toosolv.com">Contact</a></nav></div></footer>
-<dialog class="more-dialog" aria-labelledby="more-title">
-  <div class="dialog-heading"><h2 id="more-title">More projects</h2><button type="button" class="dialog-close" aria-label="Close" autofocus>×</button></div>
-  <div class="dialog-items"></div>
-</dialog>
+<footer class="site-footer"><div class="footer-inner"><span class="copyright">© 2026 TooSolv Studio</span><nav class="footer-links" aria-label="Footer"><a href="/docs/">Documentation</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/security/">Security</a><a href="/impressum/">Legal notice (Impressum)</a><a href="/connect/">Connect users</a><a href="mailto:contact@toosolv.com">Contact</a></nav></div><p class="footer-trademark">Atlassian, Jira and Confluence are trademarks of Atlassian. TooSolv Studio is an independent third-party vendor and is not affiliated with or endorsed by Atlassian.</p></footer>
+
 </body>
 </html>
